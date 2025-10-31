@@ -1,7 +1,7 @@
 package com.authservice.model;
 
 import com.authservice.dto.ApiResponse;
-import com.authservice.dto.UserRegDto;
+import com.authservice.dto.RegistrationDto;
 import com.authservice.entity.User;
 import com.authservice.repositories.UserRepo;
 import org.springframework.beans.BeanUtils;
@@ -9,18 +9,18 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
-public class UserRegService {
+public class RegistrationService {
 
     private UserRepo userRepo;
     private PasswordEncoder passwordEncoder;
 
-    public UserRegService(UserRepo userRepo, PasswordEncoder passwordEncoder) {
+    public RegistrationService(UserRepo userRepo, PasswordEncoder passwordEncoder) {
         this.userRepo = userRepo;
         this.passwordEncoder = passwordEncoder;
     }
 
 
-    public ApiResponse<String> register(UserRegDto userDto) {
+    public ApiResponse<String> register(RegistrationDto userDto) {
         // if exists don't register
         if (userRepo.existsByEmail(userDto.getEmail()) || userRepo.existsByMobile(userDto.getMobile())) {
             ApiResponse<String> response = new ApiResponse<>();

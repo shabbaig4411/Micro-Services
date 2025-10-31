@@ -1,18 +1,18 @@
-package com.authservice.dto;
+package com.distributors.dto;
 
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 
-@Setter
 @Getter
-public class UserRegDto {
+@Setter
+public class DistributorDto {
 
     @Size(min = 3, max = 30)
     private String name;
 
-    @Pattern(regexp = "^[6-9]\\d{9}$",message = "Invalid Mobile Number!!!")
+    @Pattern(regexp = "^[6-9]\\d{9}$", message = "Invalid Mobile Number!!!")
     private String mobile;
 
     @Pattern(
@@ -20,8 +20,4 @@ public class UserRegDto {
             message = "Invalid email format"
     )
     private String email;
-
-    private String password;
-
-    private String role;
 }

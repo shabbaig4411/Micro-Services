@@ -49,6 +49,8 @@ public class AppConfig {
     String[] publicEndpoints = {
             "/api/v1/register",
             "/api/v1/login",
+            "/api/v1/forgotpassword",
+            "/actuator/**",
             "/swagger-ui/index.html",
             "/swagger-ui/**",
             "/v3/api-docs",

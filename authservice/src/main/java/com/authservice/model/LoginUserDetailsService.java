@@ -7,7 +7,6 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
-
 import java.util.Collections;
 
 @Service
@@ -22,9 +21,7 @@ public class LoginUserDetailsService implements UserDetailsService {
     public UserDetails loadUserByUsername(String loginBy) throws UsernameNotFoundException {
         //  loginSubject -> loginBy
         User user=userRepo.findByMobile(loginBy);
-        //return new org.springframework.security.core.userdetails.User(user.getMobile(),user.getPassword(), Collections.emptyList());
-        //  Role Based Login
-         return new org.springframework.security.core.userdetails.User(user.getMobile(),user.getPassword(), Collections.singletonList(new SimpleGrantedAuthority(user.getRole().toUpperCase())));
+        return new org.springframework.security.core.userdetails.User(user.getMobile(),user.getPassword(), Collections.emptyList());
 
     }
 }
