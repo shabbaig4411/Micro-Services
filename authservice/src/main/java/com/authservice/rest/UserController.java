@@ -53,7 +53,7 @@ public class UserController {
         this.otpUtil = otpUtil;
     }
 
-    // http://localhost:8081/api/v1/register
+    // http://localhost:5555/auth/api/v1/register
     @PostMapping("/register")
     public ResponseEntity<ApiResponse<?>> register(@RequestBody @Valid RegistrationDto userDto, BindingResult bindingResult) {
 
@@ -77,7 +77,7 @@ public class UserController {
     }
 
     //  login by Mobile And Password
-    // http://localhost:8081/api/v1/login
+    // http://localhost:5555/auth/api/v1/login
     @PostMapping("/login")
     public ResponseEntity<ApiResponse<?>> loginCheck(@RequestBody @Valid LoginDto loginDto, BindingResult bindingResult) {
 
@@ -103,8 +103,9 @@ public class UserController {
 
                 if (authentication.isAuthenticated()) {
                     //  Generate Token
+                    long userId=registrationService.getUserId(loginDto.getMobile());
 
-                    String jwtToken = jwtService.generateToken(loginDto.getMobile());
+                    String jwtToken = jwtService.generateToken(userId);
 
                     //  returning back Jwt Token to Client to handle manually
                     ApiResponse response = new ApiResponse<>();
@@ -126,7 +127,7 @@ public class UserController {
         return new ResponseEntity<>(response, HttpStatusCode.valueOf(response.getCode()));
     }
 
-    // http://localhost:8081/api/v1/otp/9876543210
+    // http://localhost:5555/auth/api/v1/otp/9876543210
     @PostMapping("/otp/{mobile}")
     public ResponseEntity<ApiResponse<?>> generateOtp(@PathVariable String mobile) {
         //  validate mobile
@@ -151,7 +152,7 @@ public class UserController {
     }
 
 
-    // http://localhost:8081/api/v1/forgotpassword
+    // http://localhost:5555/auth/api/v1/forgotpassword
     @PostMapping("/forgotpassword")
     public ResponseEntity<ApiResponse<?>> forgotPassword(@RequestBody @Valid ForgotPasswordDto forgotPasswordDto, BindingResult bindingResult) {
 

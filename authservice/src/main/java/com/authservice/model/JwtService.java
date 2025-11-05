@@ -13,15 +13,14 @@ public class JwtService {
     private static final long EXPIRATION_TIME = 86400000;// 1 day - in seconds
     //private static final String TOKEN_PREFIX = "Bearer ";
 
-    public String generateToken(String mobile) {
+    public String generateToken(long userId) {
 
         return JWT.create()
-                .withSubject(mobile)
+                .withSubject(String.valueOf(userId))
                 //.withClaim("role",role)  //  if we need roll based login
                 .withIssuedAt(new Date(System.currentTimeMillis()))
-                .withExpiresAt(new Date(System.currentTimeMillis()+EXPIRATION_TIME))
-                .sign(Algorithm.HMAC256(SECRET_KEY)
-                );
+                .withExpiresAt(new Date(System.currentTimeMillis() + EXPIRATION_TIME))
+                .sign(Algorithm.HMAC256(SECRET_KEY));
     }
 
     public String validateTokenAndRetrieveSubject(String token) {

@@ -41,5 +41,13 @@ public class RegistrationService {
             response.setData("Congratulations!! Welcome to Spring Security !!!");
             return response;
         }
+
+
+    }
+
+    public long getUserId(String mobile) {
+        User user = userRepo.findByMobile(mobile);
+        long userId = user.getId();
+        return userId;
     }
 }

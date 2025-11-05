@@ -27,7 +27,7 @@ public class JwtFilter extends OncePerRequestFilter {
 
         String path = request.getServletPath();
 
-        if (path.startsWith("/api/v1/register") || path.startsWith("/api/v1/login") || path.startsWith("/api/v1/forgotpassword")) {
+        if (path.startsWith("/api/v1/register") || path.startsWith("/api/v1/login") || path.startsWith("/api/v1/forgotpassword")|| path.startsWith("/api/v1/otp/{mobile")) {
             filterChain.doFilter(request, response);
             return;
         }

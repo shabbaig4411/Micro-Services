@@ -50,6 +50,7 @@ public class AppConfig {
             "/api/v1/register",
             "/api/v1/login",
             "/api/v1/forgotpassword",
+            "/api/v1/otp/{mobile}",
             "/actuator/**",
             "/swagger-ui/index.html",
             "/swagger-ui/**",
